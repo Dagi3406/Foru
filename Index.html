@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0512" />
+<title>ናፍቆት · የኔ ንግስት</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose:#ff6fa5;
+    --rose-hot:#ff2f72;
+    --violet:#b98cff;
+    --sky:#7fd0ff;
+    --gold:#ffd257;
+    --green:#2fd67a;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --spring:cubic-bezier(.34,1.56,.64,1);
+    --am:'Noto Sans Ethiopic','Abyssinica SIL','Nyala',system-ui,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;overflow:hidden;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+    background:#0a0512;color:#fff;position:relative;
+  }
+
+  /* ================= BACKGROUND ================= */
+  #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;}
+  .aurora{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+  .aurora span{
+    position:absolute;border-radius:50%;
+    filter:blur(110px);opacity:.42;mix-blend-mode:screen;
+    will-change:transform;
+  }
+  .a1{width:64vmax;height:64vmax;left:-26vmax;top:-28vmax;
+      background:radial-gradient(circle,#ff2f72,transparent 68%);
+      animation:d1 29s ease-in-out infinite;}
+  .a2{width:58vmax;height:58vmax;right:-24vmax;bottom:-26vmax;
+      background:radial-gradient(circle,#8b5cf6,transparent 68%);
+      animation:d2 35s ease-in-out infinite;}
+  .a3{width:44vmax;height:44vmax;left:44%;top:48%;
+      background:radial-gradient(circle,#ffd257,transparent 74%);
+      opacity:.16;animation:d3 41s ease-in-out infinite;}
+  @keyframes d1{0%,100%{transform:translate3d(0,0,0) scale(1);}50%{transform:translate3d(12vmax,10vmax,0) scale(1.18);}}
+  @keyframes d2{0%,100%{transform:translate3d(0,0,0) scale(1.08);}50%{transform:translate3d(-14vmax,-9vmax,0) scale(.92);}}
+  @keyframes d3{0%,100%{transform:translate3d(0,0,0) scale(1);}50%{transform:translate3d(-10vmax,13vmax,0) scale(1.24);}}
+  .vignette{position:fixed;inset:0;z-index:2;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 44%,transparent 32%,rgba(5,2,12,.84) 100%);}
+  .grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.03;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  /* ================= STAGE ================= */
+  #stage{position:fixed;inset:0;z-index:5;}
+
+  .scene{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    padding:56px 18px calc(48px + env(safe-area-inset-bottom));
+    overflow-y:auto;
+    opacity:0;pointer-events:none;
+    /* FIX: hidden scenes must not be keyboard-focusable */
+    visibility:hidden;
+    transform:translateY(26px) scale(.968);
+    filter:blur(16px);
+    transition:opacity .9s var(--ease),transform 1s var(--ease),filter .9s var(--ease),visibility 0s linear .9s;
+  }
+  .scene.active{
+    opacity:1;pointer-events:auto;visibility:visible;
+    transform:translateY(0) scale(1);filter:blur(0);
+    transition:opacity .9s var(--ease),transform 1s var(--ease),filter .9s var(--ease),visibility 0s;
+  }
+  .scene:focus{outline:none;}
+
+  .inner{width:100%;max-width:500px;text-align:center;position:relative;margin:auto;}
+
+  /* stagger */
+  .reveal{opacity:0;transform:translateY(28px);filter:blur(9px);}
+  .scene.active .reveal{
+    animation:rise .95s var(--ease) forwards;
+    animation-delay:calc(var(--i,0) * 110ms + 150ms);
+  }
+  @keyframes rise{to{opacity:1;transform:translateY(0);filter:blur(0);}}
+
+  /* ================= TYPE ================= */
+  .kicker{
+    font-family:var(--mono);
+    font-size:.62rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+    color:rgba(255,255,255,.36);margin-bottom:20px;
+  }
+  h1{
+    font-family:var(--am);
+    font-size:clamp(3rem,16vw,4.6rem);
+    line-height:1;font-weight:800;letter-spacing:-.01em;margin-bottom:14px;
+  }
+  .grad{
+    background:linear-gradient(115deg,#ffe1ec 0%,#ff8fb8 22%,#ffd257 46%,#b98cff 72%,#7fd0ff 100%);
+    background-size:270% 270%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gs 11s ease-in-out infinite;
+    filter:drop-shadow(0 0 44px rgba(255,111,165,.38));
+  }
+  @keyframes gs{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+
+  h2{
+    font-family:var(--am);
+    font-size:clamp(1.4rem,6.4vw,1.95rem);
+    line-height:1.25;font-weight:800;letter-spacing:-.01em;margin-bottom:12px;
+  }
+  .sub{
+    font-size:.99rem;line-height:1.68;font-weight:500;
+    color:rgba(255,255,255,.6);max-width:390px;margin:0 auto;
+  }
+  .am{font-family:var(--am);}
+  .big-am{
+    font-family:var(--am);
+    font-size:clamp(1.25rem,5.6vw,1.62rem);
+    line-height:1.55;font-weight:700;
+    color:rgba(255,255,255,.92);
+  }
+
+  /* ================= ECG ================= */
+  .ecg-wrap{
+    width:100%;max-width:340px;margin:0 auto 6px;
+    position:relative;
+  }
+  .ecg{width:100%;height:auto;display:block;overflow:visible;}
+  .ecg-base{
+    fill:none;stroke:rgba(255,111,165,.16);
+    stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .ecg-pulse{
+    fill:none;stroke:url(#ecgGrad);
+    stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:90 910;stroke-dashoffset:1000;
+    animation:ecgTravel 2.9s linear infinite;
+    filter:drop-shadow(0 0 8px rgba(255,111,165,.9));
+  }
+  @keyframes ecgTravel{to{stroke-dashoffset:0;}}
+
+  /* FIX: .reveal now lives on a wrapper so its animation no longer
+     overrides this element's own beat animation */
+  .heart-pulse{
+    font-size:34px;line-height:1;display:inline-block;
+    color:var(--rose-hot);
+    text-shadow:0 0 26px rgba(255,47,114,.9);
+    animation:beat 1.5s ease-in-out infinite;
+    margin-bottom:10px;
+  }
+  @keyframes beat{
+    0%,100%{transform:scale(1);}
+    14%{transform:scale(1.18);}
+    28%{transform:scale(1);}
+    42%{transform:scale(1.12);}
+    60%{transform:scale(1);}
+  }
+
+  .tap-hint{
+    margin-top:38px;display:inline-flex;align-items:center;gap:11px;
+    font-size:.66rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+    color:rgba(255,255,255,.44);
+  }
+  .ring{width:9px;height:9px;border-radius:50%;background:var(--rose);
+    animation:pulseRing 2.4s ease-out infinite;}
+  @keyframes pulseRing{
+    0%{box-shadow:0 0 0 0 rgba(255,111,165,.75);}
+    70%{box-shadow:0 0 0 18px rgba(255,111,165,0);}
+    100%{box-shadow:0 0 0 0 rgba(255,111,165,0);}
+  }
+
+  /* ================= BUTTONS ================= */
+  .btn{
+    border:none;cursor:pointer;font-family:inherit;
+    font-weight:700;font-size:.96rem;
+    padding:16px 34px;border-radius:999px;color:#fff;
+    background:linear-gradient(135deg,rgba(255,111,165,.97),rgba(185,140,255,.97),rgba(255,210,87,.88));
+    background-size:220% 220%;
+    box-shadow:0 14px 36px rgba(255,47,114,.34), inset 0 1px 0 rgba(255,255,255,.34);
+    transition:transform .4s var(--spring),box-shadow .4s ease,background-position .9s ease;
+    touch-action:manipulation;user-select:none;
+  }
+  .btn:hover{background-position:100% 50%;box-shadow:0 20px 48px rgba(255,47,114,.52);}
+  .btn:active{transform:scale(.955);}
+
+  .btn-wrap{
+    margin-top:30px;opacity:0;transform:translateY(16px);
+    transition:opacity .7s var(--ease),transform .7s var(--ease);
+    pointer-events:none;
+  }
+  .btn-wrap.show{opacity:1;transform:translateY(0);pointer-events:auto;}
+
+  /* ================= PRESCRIPTION CARD ================= */
+  .rx{
+    background:linear-gradient(165deg,#fffaf0,#ffeef4);
+    border-radius:22px;
+    padding:26px 24px 24px;
+    text-align:left;color:#3a2340;
+    box-shadow:0 26px 60px rgba(0,0,0,.5), inset 0 1px 0 #fff;
+    position:relative;overflow:hidden;
+  }
+  .rx::before{
+    content:"";
+    position:absolute;left:0;top:0;bottom:0;width:6px;
+    background:linear-gradient(180deg,var(--rose-hot),var(--violet));
+  }
+  .rx-head{
+    display:flex;align-items:flex-start;justify-content:space-between;
+    gap:14px;padding-bottom:14px;margin-bottom:14px;
+    border-bottom:2px dashed rgba(214,69,122,.28);
+  }
+  .rx-sym{
+    font-family:Georgia,serif;
+    font-size:2.1rem;line-height:1;font-weight:700;
+    color:var(--rose-hot);
+  }
+  .rx-clinic{
+    text-align:right;
+    font-family:var(--mono);
+    font-size:.6rem;line-height:1.7;
+    letter-spacing:.1em;text-transform:uppercase;
+    color:#a58a9e;
+  }
+  .rx-clinic b{display:block;color:#5b3f5e;font-size:.66rem;letter-spacing:.14em;}
+
+  .rx-row{display:flex;gap:12px;padding:8px 0;font-size:.88rem;line-height:1.5;}
+  /* FIX: 88px was too tight for "PRESCRIPTION" and could overflow into the value */
+  .rx-row .lbl{
+    flex:0 0 100px;
+    font-family:var(--mono);
+    font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:#b09aa8;padding-top:3px;
+  }
+  .rx-row .val{flex:1;min-width:0;font-weight:600;color:#4a3255;}
+  .rx-row .val .am{font-weight:800;color:var(--rose-hot);}
+  .rx-row .val em{font-style:normal;color:#8a6a8e;font-weight:500;}
+
+  .rx-stamp{
+    display:inline-block;margin-top:14px;
+    font-family:var(--mono);
+    font-size:.6rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    color:#1f9d63;border:2px solid #1f9d63;border-radius:7px;
+    padding:5px 11px;transform:rotate(-3deg);
+    animation:stampIn .5s var(--spring) both;
+  }
+  @keyframes stampIn{
+    0%{transform:scale(1.8) rotate(-14deg);opacity:0;}
+    100%{transform:scale(1) rotate(-3deg);opacity:1;}
+  }
+
+  /* ================= SINCE DATE CHIP ================= */
+  .since-chip{
+    display:inline-flex;flex-direction:column;align-items:center;gap:7px;
+    margin-bottom:26px;
+    padding:15px 28px;
+    border-radius:18px;
+    background:linear-gradient(150deg,rgba(255,210,87,.10),rgba(255,111,165,.08));
+    border:1px solid rgba(255,210,87,.28);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px rgba(255,180,60,.10);
+  }
+  .since-date{
+    font-family:var(--mono);
+    font-size:clamp(1.08rem,4.8vw,1.34rem);
+    font-weight:800;letter-spacing:.14em;
+    color:var(--gold);
+    text-shadow:0 0 28px rgba(255,210,87,.45);
+    font-variant-numeric:tabular-nums;
+  }
+  .since-cap{
+    font-family:var(--mono);
+    font-size:.55rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+    color:rgba(255,255,255,.44);
+  }
+
+  /* ================= COUNTER ================= */
+  .miss-label{
+    font-family:var(--mono);
+    font-size:.64rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
+    color:rgba(255,255,255,.4);margin-bottom:18px;
+  }
+  .counter-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:9px;max-width:400px;margin:0 auto;
+  }
+  .cbox{
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:16px;
+    padding:15px 6px 12px;
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  .cbox b{
+    display:block;
+    font-family:var(--mono);
+    font-size:clamp(1.3rem,6.4vw,1.85rem);
+    font-weight:800;letter-spacing:-.03em;
+    font-variant-numeric:tabular-nums;
+    color:#fff;line-height:1;
+    margin-bottom:7px;
+  }
+  .cbox span{
+    display:block;
+    font-family:var(--mono);
+    font-size:.54rem;font-weight:700;
+    letter-spacing:.18em;text-transform:uppercase;
+    color:rgba(255,255,255,.34);
+  }
+  .cbox:nth-child(1) b{color:var(--rose);}
+  .cbox:nth-child(2) b{color:var(--violet);}
+  .cbox:nth-child(3) b{color:var(--sky);}
+  .cbox:nth-child(4) b{color:var(--gold);}
+
+  .miss-tap{
+    margin-top:26px;
+    display:inline-flex;flex-direction:column;align-items:center;gap:10px;
+    cursor:pointer;user-select:none;background:none;border:none;
+    font-family:inherit;color:inherit;padding:8px;
+  }
+  .miss-heart{
+    font-size:44px;line-height:1;
+    color:var(--rose);
+    text-shadow:0 0 30px rgba(255,47,114,.8);
+    transition:transform .35s var(--spring);
+    display:block;
+  }
+  .miss-tap:active .miss-heart{transform:scale(.86);}
+  .miss-tap.pop .miss-heart{transform:scale(1.3);}
+  .miss-count{
+    font-family:var(--mono);
+    font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    color:rgba(255,255,255,.4);
+  }
+  .miss-count b{color:var(--rose);font-size:.9rem;letter-spacing:0;}
+
+  /* ================= CAPSULE ================= */
+  .pill-stage{
+    position:relative;
+    width:100%;max-width:260px;
+    margin:6px auto 0;
+    aspect-ratio:2/1;
+  }
+  .capsule{
+    width:100%;height:auto;display:block;overflow:visible;
+    cursor:pointer;
+    animation:pillPulse 2.6s ease-in-out infinite;
+    transition:filter .5s;
+  }
+  @keyframes pillPulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+  }
+  .capsule.open{animation:none;cursor:default;}
+  .half{
+    transform-box:fill-box;transform-origin:center;
+    transition:transform 1.1s var(--spring),opacity .8s ease;
+  }
+  .capsule.open .half-l{transform:translateX(-44px) rotate(-20deg);opacity:.28;}
+  .capsule.open .half-r{transform:translateX(44px) rotate(20deg);opacity:.28;}
+
+  .pill-hint{
+    font-family:var(--mono);
+    font-size:.6rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+    color:rgba(255,255,255,.4);
+    margin-top:16px;
+    transition:opacity .5s;
+  }
+  .pill-hint.gone{opacity:0;}
+
+  .dose-result{
+    margin-top:22px;
+    opacity:0;transform:translateY(16px) scale(.96);
+    transition:opacity .7s var(--ease),transform .7s var(--spring);
+  }
+  .dose-result.show{opacity:1;transform:translateY(0) scale(1);}
+  .dose-result .line{
+    font-family:var(--am);
+    font-size:clamp(1.2rem,5.4vw,1.55rem);
+    font-weight:800;line-height:1.5;
+    color:#fff;
+    text-shadow:0 0 40px rgba(255,47,114,.6);
+  }
+  .dose-result .en{
+    display:block;margin-top:12px;
+    font-size:.86rem;line-height:1.6;font-weight:500;
+    color:rgba(255,255,255,.55);
+  }
+
+  /* ================= FINALE ================= */
+  /* FIX: same wrapper treatment as the heart so crownFloat actually runs */
+  .crown{
+    font-size:76px;line-height:1;
+    display:inline-block;
+    margin-bottom:18px;
+    filter:drop-shadow(0 0 40px rgba(255,210,87,.75));
+    animation:crownFloat 3.4s ease-in-out infinite;
+  }
+  @keyframes crownFloat{
+    0%,100%{transform:translateY(0) rotate(-3deg);}
+    50%{transform:translateY(-12px) rotate(3deg);}
+  }
+
+  .final-quote{
+    font-family:var(--am);
+    font-size:clamp(1.15rem,5.2vw,1.5rem);
+    line-height:1.72;font-weight:700;
+    color:#fff;
+    max-width:420px;margin:0 auto;
+    text-shadow:0 0 50px rgba(255,47,114,.45);
+  }
+  .final-quote .hl{
+    background:linear-gradient(115deg,#ffd257,#ff8fb8,#b98cff);
+    background-size:200% 200%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gs 7s ease-in-out infinite;
+  }
+  .final-en{
+    font-size:.86rem;line-height:1.7;font-weight:500;
+    color:rgba(255,255,255,.5);
+    max-width:360px;margin:18px auto 0;
+  }
+  .final-note{
+    margin-top:24px;
+    background:linear-gradient(135deg,rgba(255,111,165,.14),rgba(185,140,255,.14));
+    border:1.5px dashed rgba(255,111,165,.42);
+    border-radius:18px;padding:20px;
+    font-size:.92rem;line-height:1.65;font-weight:600;
+    color:rgba(255,255,255,.8);
+  }
+  .final-sig{
+    font-family:var(--am);
+    margin-top:22px;
+    font-size:1.02rem;font-weight:800;
+    color:var(--rose);
+    letter-spacing:.02em;
+  }
+
+  /* ================= HEARTS / CONFETTI ================= */
+  .bloom{
+    position:fixed;pointer-events:none;z-index:900;
+    line-height:1;color:var(--rose);
+    text-shadow:0 0 22px rgba(255,47,114,.95),0 0 48px rgba(255,111,165,.6);
+    transform:translate(-50%,-50%) scale(0);
+    animation:bloomUp 1.9s var(--ease) forwards;
+    will-change:transform,opacity;
+  }
+  @keyframes bloomUp{
+    0%{transform:translate(-50%,-50%) scale(.1) rotate(0deg);opacity:0;}
+    20%{transform:translate(-50%,-58%) scale(1.15) rotate(var(--r,0deg));opacity:1;}
+    60%{opacity:.9;}
+    100%{transform:translate(-50%,-320%) scale(.4) rotate(var(--r,0deg));opacity:0;}
+  }
+
+  .confetti{
+    position:fixed;top:-60px;pointer-events:none;z-index:999;
+    animation:fall linear forwards;will-change:transform,opacity;
+  }
+  @keyframes fall{to{transform:translateY(112vh) rotate(640deg);opacity:.1;}}
+
+  /* ================= HUD (dots / back / mute) ================= */
+  .hud{
+    position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));
+    z-index:50;display:flex;justify-content:center;gap:8px;pointer-events:none;
+  }
+  .dot{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.22);
+    transition:width .5s var(--ease),background .5s;}
+  .dot.on{width:22px;background:linear-gradient(90deg,var(--rose),var(--violet));}
+  .hud-btn{
+    position:fixed;top:calc(14px + env(safe-area-inset-top));z-index:60;
+    width:40px;height:40px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    color:#fff;font-size:17px;line-height:1;cursor:pointer;
+    display:grid;place-items:center;
+    transition:transform .3s var(--spring),opacity .5s;
+  }
+  .hud-btn:active{transform:scale(.88);}
+  .hud-btn.hide{opacity:0;pointer-events:none;}
+  .back{left:14px;font-size:24px;padding-bottom:3px;}
+  .mute{right:14px;}
+
+  .greet{
+    font-family:var(--am);font-size:1.05rem;font-weight:700;
+    color:var(--gold);margin-bottom:14px;letter-spacing:.02em;
+    text-shadow:0 0 26px rgba(255,210,87,.4);
+  }
+
+  /* ================= VITALS ================= */
+  .vheart{
+    font-size:88px;line-height:1;display:inline-block;
+    color:var(--rose-hot);
+    text-shadow:0 0 40px rgba(255,47,114,.9),0 0 80px rgba(255,47,114,.4);
+    will-change:transform;
+  }
+  .bpm{
+    font-family:var(--mono);
+    font-size:clamp(3.6rem,20vw,5.2rem);font-weight:800;line-height:1;
+    font-variant-numeric:tabular-nums;color:#fff;margin-top:6px;
+    text-shadow:0 0 40px rgba(255,47,114,.55);
+  }
+  .bpm small{
+    display:block;font-size:.62rem;letter-spacing:.3em;font-weight:700;
+    color:rgba(255,255,255,.4);margin-top:10px;
+  }
+  .gauge{
+    width:100%;max-width:300px;height:8px;border-radius:99px;
+    background:rgba(255,255,255,.09);margin:22px auto 0;overflow:hidden;
+  }
+  .gauge i{display:block;height:100%;width:0;border-radius:inherit;
+    background:linear-gradient(90deg,var(--sky),var(--rose),var(--gold));}
+  .vmsg{min-height:3.4em;margin-top:18px;}
+  .hold{
+    margin-top:20px;touch-action:none;-webkit-touch-callout:none;
+    -webkit-user-select:none;user-select:none;
+  }
+  .hold.on{box-shadow:0 0 0 6px rgba(255,111,165,.22),0 20px 54px rgba(255,47,114,.6);}
+
+  .beats{display:block;margin-top:8px;font-size:.88rem;color:rgba(255,255,255,.5);}
+  .beats b{color:var(--rose);font-family:var(--mono);font-variant-numeric:tabular-nums;}
+
+  /* word-by-word reveal for the final note */
+  .w{display:inline-block;opacity:0;transform:translateY(8px);filter:blur(4px);}
+  .scene.active .w{
+    animation:rise .7s var(--ease) forwards;
+    animation-delay:calc(1.1s + var(--w,0) * 55ms);
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<div class="aurora">
+  <span class="a1"></span><span class="a2"></span><span class="a3"></span>
+</div>
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<main id="stage">
+
+  <!-- ================= 0 · INTRO ================= -->
+  <section class="scene active" tabindex="0" role="button" aria-label="Tap to read the diagnosis">
+    <div class="inner">
+      <p class="greet reveal" id="greet" style="--i:0"></p>
+      <p class="kicker reveal" style="--i:0">diagnosis · in progress</p>
+
+      <div class="ecg-wrap reveal" style="--i:1">
+        <svg class="ecg" viewBox="0 0 600 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="ecgGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0"   stop-color="#ff2f72"/>
+              <stop offset=".5"  stop-color="#ff8fb8"/>
+              <stop offset="1"   stop-color="#b98cff"/>
+            </linearGradient>
+          </defs>
+          <path class="ecg-base" pathLength="1000"
+            d="M0,40 H70 L78,40 L84,26 L90,54 L96,40 H170
+               L178,40 L184,6 L190,74 L196,40 H270
+               L278,40 L284,26 L290,54 L296,40 H370
+               L378,40 L384,6 L390,74 L396,40 H470
+               L478,40 L484,26 L490,54 L496,40 H600"/>
+          <path class="ecg-pulse" pathLength="1000"
+            d="M0,40 H70 L78,40 L84,26 L90,54 L96,40 H170
+               L178,40 L184,6 L190,74 L196,40 H270
+               L278,40 L284,26 L290,54 L296,40 H370
+               L378,40 L384,6 L390,74 L396,40 H470
+               L478,40 L484,26 L490,54 L496,40 H600"/>
+        </svg>
+      </div>
+
+      <!-- wrapper carries .reveal; the heart keeps its own beat animation -->
+      <div class="reveal" style="--i:2"><span class="heart-pulse">♥</span></div>
+
+      <h1 class="reveal" style="--i:3"><span class="grad">ናፍቆት</span></h1>
+      <p class="sub reveal am" style="--i:4">
+        ናፍቆት በሽታ ከሆነ…
+      </p>
+
+      <div class="tap-hint reveal" style="--i:5">
+        <span class="ring"></span>
+        <span>tap to read the diagnosis</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 1 · PRESCRIPTION ================= -->
+  <section class="scene">
+    <div class="inner">
+      <p class="kicker reveal" style="--i:0">medical record · confidential</p>
+
+      <div class="rx reveal" style="--i:1">
+        <div class="rx-head">
+          <span class="rx-sym">℞</span>
+          <div class="rx-clinic">
+            <b>Clinic of Broken Hearts</b>
+            Dr. Yene Fkr · Dept. of Longing
+          </div>
+        </div>
+
+        <div class="rx-row">
+          <span class="lbl">Patient</span>
+          <span class="val">Me <em>(hopeless case)</em></span>
+        </div>
+        <div class="rx-row">
+          <span class="lbl">Diagnosis</span>
+          <span class="val am"><span class="am">ናፍቆት</span> <em>— severe, chronic, incurable</em></span>
+        </div>
+        <div class="rx-row">
+          <span class="lbl">Symptoms</span>
+          <span class="val">checking my phone 400× a day, smiling at nothing, replaying your voice notes</span>
+        </div>
+        <div class="rx-row">
+          <span class="lbl">Prescription</span>
+          <span class="val am">የኔ ንግስት 👸 <em>— 1 dose, unlimited refills</em></span>
+        </div>
+        <div class="rx-row">
+          <span class="lbl">Directions</span>
+          <span class="val">Take whenever you miss her. Do not skip a dose. Do not share.</span>
+        </div>
+
+        <span class="rx-stamp">No substitute available</span>
+      </div>
+
+      <div class="btn-wrap show reveal" style="--i:2;margin-top:26px">
+        <button class="btn" data-next>check my vitals →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 1b · VITALS ================= -->
+  <section class="scene">
+    <div class="inner">
+      <p class="kicker reveal" style="--i:0">vital signs · live</p>
+      <div class="reveal" style="--i:1"><span class="vheart" id="vheart">♥</span></div>
+      <div class="bpm reveal" style="--i:2"><span id="bpmNum">72</span><small>BPM</small></div>
+      <div class="gauge reveal" style="--i:3"><i id="gauge"></i></div>
+      <p class="sub vmsg reveal" style="--i:4" id="vmsg">Hold the button and think of her…</p>
+      <button class="btn hold reveal" style="--i:5" id="holdBtn">hold &amp; think of her</button>
+
+      <div class="btn-wrap" id="vitalsBtn">
+        <button class="btn" data-next>how long has it been? →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2 · MISSING COUNTER ================= -->
+  <section class="scene">
+    <div class="inner">
+      <p class="miss-label reveal" style="--i:0">I have missed you for</p>
+
+      <div class="since-chip reveal" style="--i:1">
+        <span class="since-date" id="sinceDate">24 · 04 · 2026</span>
+        <span class="since-cap" id="sinceCap">the first time I saw you</span>
+      </div>
+
+      <div class="counter-grid reveal" style="--i:2">
+        <div class="cbox"><b id="cd">00</b><span>days</span></div>
+        <div class="cbox"><b id="ch">00</b><span>hours</span></div>
+        <div class="cbox"><b id="cm">00</b><span>mins</span></div>
+        <div class="cbox"><b id="cs">00</b><span>secs</span></div>
+      </div>
+
+      <p class="sub reveal" style="--i:3;margin-top:24px">
+        And it's still counting. It hasn't stopped once.
+        <span class="beats">≈ <b id="beats">0</b> heartbeats since, every one of them looking for you.</span>
+      </p>
+
+      <button class="miss-tap reveal" style="--i:4" id="missTap" aria-label="I miss you">
+        <span class="miss-heart">🤍</span>
+        <span class="miss-count"><b id="missNum">0</b> times I said it today</span>
+      </button>
+
+      <div class="btn-wrap" id="s2btn">
+        <button class="btn" data-next>where's my medicine? →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3 · THE CAPSULE ================= -->
+  <section class="scene">
+    <div class="inner">
+      <p class="kicker reveal" style="--i:0">pharmacy · one dose only</p>
+      <h2 class="reveal am" style="--i:1">የናፍቆት መድኃኒት</h2>
+      <p class="sub reveal" style="--i:2;margin-bottom:8px">
+        Take one when you miss me.<br>
+        Side effects: smiling for no reason, warm chest, sudden urge to call.
+      </p>
+
+      <div class="pill-stage reveal" style="--i:3">
+        <svg class="capsule" id="capsule" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" aria-label="Take your medicine">
+          <defs>
+            <linearGradient id="capL" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff9ec4"/>
+              <stop offset="1" stop-color="#ff2f72"/>
+            </linearGradient>
+            <linearGradient id="capR" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d9bcff"/>
+              <stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+            <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".72"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <g class="half half-l">
+            <path d="M100,10 L50,10 A40,40 0 0 0 50,90 L100,90 Z" fill="url(#capL)"/>
+            <path d="M100,14 L54,14 A36,36 0 0 0 54,86 L100,86 Z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"/>
+          </g>
+          <g class="half half-r">
+            <path d="M100,10 L150,10 A40,40 0 0 1 150,90 L100,90 Z" fill="url(#capR)"/>
+            <path d="M100,14 L146,14 A36,36 0 0 1 146,86 L100,86 Z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"/>
+          </g>
+
+          <rect x="46" y="16" width="108" height="20" rx="10" fill="url(#shine)" opacity=".55"/>
+          <circle cx="100" cy="50" r="3.4" fill="#fff" opacity=".5"/>
+        </svg>
+      </div>
+
+      <p class="pill-hint" id="pillHint">tap the capsule</p>
+
+      <div class="dose-result" id="doseResult">
+        <p class="line">መድኃኒቴ አንቺ ብቻ ነሽ</p>
+        <span class="en">You alone are my medicine. There is no other brand.</span>
+      </div>
+
+      <div class="btn-wrap" id="s3btn">
+        <button class="btn" data-next>one last thing →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4 · FINALE ================= -->
+  <section class="scene">
+    <div class="inner">
+      <!-- wrapper carries .reveal; the crown keeps its own float animation -->
+      <div class="reveal" style="--i:0"><span class="crown">👸</span></div>
+      <h2 class="reveal am" style="--i:1"><span class="grad">የኔ ንግስት</span></h2>
+
+      <p class="final-quote reveal" style="--i:2">
+        ናፍቆት በሽታ ከሆነ<br>
+        <span class="hl">መድኃኒቴ አንቺ ብቻ ነሽ</span>
+      </p>
+
+      <p class="final-en reveal" style="--i:3">
+        If longing is a disease — you, and only you, are my cure.
+      </p>
+
+      <div class="final-note reveal" style="--i:4" id="finalNote"></div>
+
+      <p class="final-sig reveal" style="--i:5" id="finalSig"></p>
+
+      <div class="btn-wrap show reveal" style="--i:6;margin-top:28px">
+        <button class="btn" id="replayBtn">play it again ↺</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<button class="hud-btn back hide" id="backBtn" aria-label="Back">‹</button>
+<button class="hud-btn mute" id="muteBtn" aria-label="Toggle sound">🔊</button>
+<div class="hud" id="dots" aria-hidden="true"></div>
+
+<script>
+/* ============================================================
+   ✏️  EDIT THIS — make it yours
+   ============================================================ */
+const CONFIG = {
+  /* 👇 24 · 04 · 2026 — the first time I saw you */
+  firstSawDate:    "2026-04-24T00:00:00",
+  firstSawDisplay: "24 · 04 · 2026",
+  firstSawCaption: "the first time I saw you",
+
+  /* 🎵 MUSIC
+     Leave musicUrl "" to use the built-in synthesized ambient loop.
+     Or paste a direct link to an .mp3 / .ogg / .m4a file and it will
+     loop that instead.                                              */
+  musicUrl: "",
+  musicVolume: 0.35,   // 0 – 1  (only used when musicUrl is set)
+
+  finalNote:
+    "I don't miss you a little. I miss you the way a room misses the sun — " +
+    "everything in it just sits there waiting.<br><br>" +
+    "You are my queen, my cure, my <b>የኔ ቆንጆ</b>. " +
+    "Come back soon. The house is too quiet.",
+
+  signature: "— የኔ ፍቅር"
+};
+/* ============================================================ */
+
+const $  = id => document.getElementById(id);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rand = (a, b) => a + Math.random() * (b - a);
+const buzz = (ms = 14) => { if (navigator.vibrate) navigator.vibrate(ms); };
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+/* ============================================================
+   1. PARTICLE SKY
+   ============================================================ */
+const canvas = $('bg');
+const ctx = canvas.getContext('2d');
+let W = 0, H = 0, DPR = 1, dust = [];
+
+function makeSprite(hue){
+  const s = 64, c = document.createElement('canvas');
+  c.width = c.height = s;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+  grad.addColorStop(0,   `hsla(${hue},95%,80%,1)`);
+  grad.addColorStop(.32, `hsla(${hue},95%,80%,.42)`);
+  grad.addColorStop(1,   `hsla(${hue},95%,80%,0)`);
+  g.fillStyle = grad;
+  g.fillRect(0, 0, s, s);
+  return c;
+}
+const SPRITES = [makeSprite(340), makeSprite(282), makeSprite(200), makeSprite(45)];
+
+class Dust{
+  constructor(){ this.reset(true); }
+  reset(init){
+    this.x = rand(0, W);
+    this.y = init ? rand(0, H) : H + rand(10, 100);
+    this.r = rand(.5, 2.3);
+    this.vx = rand(-.12, .12);
+    this.vy = rand(-.36, -.07);
+    this.a = rand(.18, .6);
+    this.tw = rand(0, Math.PI * 2);
+    this.ts = rand(.005, .02);
+    this.sp = pick(SPRITES);
+  }
+  update(dt){
+    this.x += this.vx * dt;
+    this.y += this.vy * dt;
+    this.tw += this.ts * dt;
+    if (this.y < -60 || this.x < -60 || this.x > W + 60) this.reset(false);
+  }
+  draw(){
+    const s = this.r * 11;
+    ctx.globalAlpha = this.a * (.55 + .45 * Math.sin(this.tw));
+    ctx.drawImage(this.sp, this.x - s/2, this.y - s/2, s, s);
+  }
+}
+
+function resizeCanvas(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W * DPR; canvas.height = H * DPR;
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const n = reduceMotion ? 0 : Math.round(Math.min(70, (W * H) / 24000));
+  dust = Array.from({ length: n }, () => new Dust());
+}
+resizeCanvas();
+window.addEventListener('resize', () => {
+  clearTimeout(window.__rz);
+  window.__rz = setTimeout(resizeCanvas, 180);
+});
+
+let lastT = performance.now();
+function loop(now){
+  const dt = Math.min((now - lastT) / 16.667, 3);
+  lastT = now;
+  ctx.clearRect(0, 0, W, H);
+  for (let i = 0; i < dust.length; i++) dust[i].update(dt);
+  for (let i = 0; i < dust.length; i++) dust[i].draw();
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+
+/* ============================================================
+   2. SCENE ENGINE
+   ============================================================ */
+const scenes = [...document.querySelectorAll('.scene')];
+let current = 0;
+
+const names = ['intro', 'rx', 'vitals', 'counter', 'capsule', 'finale'];
+const hooks = {
+  vitals:  { enter: () => startVitals(), leave: () => stopVitals() },
+  counter: { enter: () => startCounter() },
+  capsule: { enter: () => resetCapsule() },
+  finale:  { enter: () => celebrate() }
+};
+
+function goTo(i){
+  if (i === current || i < 0 || i >= scenes.length) return;
+  const leaving = names[current];
+  if (hooks[leaving] && hooks[leaving].leave) hooks[leaving].leave();
+  scenes[current].classList.remove('active');
+  scenes[current].setAttribute('aria-hidden', 'true');
+  current = i;
+  scenes[current].classList.add('active');
+  scenes[current].removeAttribute('aria-hidden');
+  sfx.whoosh();
+  updateHud();
+  const entering = names[i];
+  setTimeout(() => {
+    if (hooks[entering] && hooks[entering].enter) hooks[entering].enter();
+  }, 220);
+}
+scenes.forEach((s, i) => { if (i) s.setAttribute('aria-hidden', 'true'); });
+
+document.querySelectorAll('[data-next]').forEach(b => {
+  b.addEventListener('click', e => {
+    e.stopPropagation();
+    buzz(16);
+    goTo(current + 1);
+  });
+});
+
+scenes[0].addEventListener('click', () => { buzz(18); goTo(1); });
+scenes[0].addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); buzz(18); goTo(1); }
+});
+
+
+/* ============================================================
+   3. MISSING COUNTER — counts from 24 · 04 · 2026
+   ============================================================ */
+const SINCE = new Date(CONFIG.firstSawDate);
+
+$('sinceDate').textContent = CONFIG.firstSawDisplay;
+$('sinceCap').textContent  = CONFIG.firstSawCaption;
+
+const pad = n => String(n).padStart(2, '0');
+
+function updateCounter(){
+  const diff  = Math.max(0, Date.now() - SINCE.getTime());
+  const total = Math.floor(diff / 1000);
+  const d = Math.floor(total / 86400);
+  const h = Math.floor((total % 86400) / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+
+  $('cd').textContent = pad(d);
+  $('ch').textContent = pad(h);
+  $('cm').textContent = pad(m);
+  $('cs').textContent = pad(s);
+  $('beats').textContent = Math.floor(diff / 60000 * 72).toLocaleString();
+}
+updateCounter();
+setInterval(updateCounter, 1000);
+
+/* remember today's tally (resets each day) */
+const missKey = 'nf-miss-' + new Date().toISOString().slice(0, 10);
+let missCount = 0;
+try { missCount = parseInt(localStorage.getItem(missKey), 10) || 0; } catch (e) {}
+$('missNum').textContent = missCount;
+function saveMiss(){ try { localStorage.setItem(missKey, String(missCount)); } catch (e) {} }
+const missTap = $('missTap');
+const s2btn = $('s2btn');
+
+function startCounter(){
+  s2btn.classList.remove('show');
+  if (missCount >= 3) s2btn.classList.add('show');
+}
+
+missTap.addEventListener('click', e => {
+  e.stopPropagation();
+  missCount++;
+  buzz(14);
+  $('missNum').textContent = missCount;
+  saveMiss();
+  sfx.pop();
+
+  missTap.classList.add('pop');
+  setTimeout(() => missTap.classList.remove('pop'), 320);
+
+  const r = missTap.getBoundingClientRect();
+  const cx = r.left + r.width / 2;
+  const cy = r.top + r.height * 0.35;
+
+  for (let k = 0; k < 3; k++){
+    spawnHeart(cx + rand(-30, 30), cy + rand(-14, 14), rand(16, 34));
+  }
+
+  if (missCount >= 3) s2btn.classList.add('show');
+});
+
+
+/* ============================================================
+   4. HEART SPAWNER
+   ============================================================ */
+const HEARTS = ['♥','❤','💖','💕','💗','💞','🩷','✨'];
+
+function spawnHeart(x, y, size){
+  const el = document.createElement('span');
+  el.className = 'bloom';
+  el.textContent = pick(HEARTS);
+  el.style.left = x + 'px';
+  el.style.top  = y + 'px';
+  el.style.fontSize = (size || rand(18, 40)) + 'px';
+  el.style.setProperty('--r', rand(-44, 44) + 'deg');
+  el.style.animationDelay = rand(0, 160) + 'ms';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2300);
+}
+
+
+/* ============================================================
+   5. CAPSULE
+   ============================================================ */
+const capsule = $('capsule');
+const pillHint = $('pillHint');
+const doseResult = $('doseResult');
+const s3btn = $('s3btn');
+let pillTaken = false;
+
+function resetCapsule(){
+  pillTaken = false;
+  capsule.classList.remove('open');
+  pillHint.classList.remove('gone');
+  doseResult.classList.remove('show');
+  s3btn.classList.remove('show');
+}
+
+function takePill(){
+  if (pillTaken) return;
+  pillTaken = true;
+  buzz([25, 50, 25]);
+
+  capsule.classList.add('open');
+  sfx.chime();
+  pillHint.classList.add('gone');
+
+  const r = capsule.getBoundingClientRect();
+  const cx = r.left + r.width / 2;
+  const cy = r.top + r.height / 2;
+
+  let i = 0;
+  const pour = setInterval(() => {
+    spawnHeart(cx + rand(-46, 46), cy + rand(-22, 22), rand(20, 46));
+    if (++i >= 14) clearInterval(pour);
+  }, 70);
+
+  setTimeout(() => doseResult.classList.add('show'), 650);
+  setTimeout(() => s3btn.classList.add('show'), 1500);
+}
+
+capsule.addEventListener('click', e => { e.stopPropagation(); takePill(); });
+capsule.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); takePill(); }
+});
+
+
+/* ============================================================
+   6. FINALE
+   ============================================================ */
+function celebrate(){
+  sfx.chime();
+  confettiBurst(80);
+  setTimeout(() => confettiBurst(55), 600);
+  setTimeout(() => confettiBurst(38), 1300);
+  buzz([25, 50, 25]);
+}
+
+$('replayBtn').addEventListener('click', () => {
+  buzz(16);
+  missCount = 0;
+  $('missNum').textContent = '0';
+  saveMiss();
+  s2btn.classList.remove('show');
+  resetCapsule();
+  goTo(0);
+});
+
+$('finalNote').innerHTML = CONFIG.finalNote;
+
+/* word-by-word reveal */
+(function wrapWords(root){
+  let n = 0;
+  (function walk(node){
+    [...node.childNodes].forEach(c => {
+      if (c.nodeType === 3){
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.append(t); return; }
+          const s = document.createElement('span');
+          s.className = 'w';
+          s.textContent = t;
+          s.style.setProperty('--w', n++);
+          frag.append(s);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+    });
+  })(root);
+})($('finalNote'));
+$('finalSig').textContent = CONFIG.signature;
+
+
+/* ============================================================
+   7. SOUND EFFECTS (synthesized)
+   ============================================================ */
+let AC = null, muted = false;
+try { muted = localStorage.getItem('nf-muted') === '1'; } catch (e) {}
+
+function ac(){
+  if (!AC){
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    AC = new C();
+  }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function tone(freq, dur, type, vol, when, slideTo){
+  if (muted) return;
+  const a = ac(); if (!a) return;
+  const t = a.currentTime + (when || 0);
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(freq, t);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol || .06, t + .012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(a.destination);
+  o.start(t); o.stop(t + dur + .05);
+}
+const sfx = {
+  thump(){ tone(72, .16, 'sine', .22, 0, 46); tone(62, .18, 'sine', .15, .17, 40); },
+  pop(){ tone(520 + Math.random() * 260, .22, 'sine', .05, 0, 900); },
+  chime(){ [784, 988, 1175, 1568].forEach((f, i) => tone(f, .9, 'sine', .055, i * .11)); },
+  whoosh(){ tone(300, .3, 'triangle', .03, 0, 720); }
+};
+
+
+/* ============================================================
+   8. BACKGROUND MUSIC
+   ------------------------------------------------------------
+   Two modes:
+     A) CONFIG.musicUrl is set   → loops that audio file
+     B) CONFIG.musicUrl is empty → built-in ambient pad + bells
+   Browsers block audio until a user gesture, so playback is
+   kicked off by the first tap / key press anywhere on the page.
+   ============================================================ */
+const PROG = [
+  { // Am9
+    pad: [110.00, 164.81, 196.00, 246.94, 261.63],
+    arp: [440.00, 523.25, 659.25, 783.99]
+  },
+  { // Fmaj7
+    pad: [87.31, 130.81, 164.81, 220.00, 261.63],
+    arp: [349.23, 440.00, 523.25, 698.46]
+  },
+  { // Cmaj7
+    pad: [130.81, 196.00, 246.94, 329.63],
+    arp: [392.00, 493.88, 587.33, 783.99]
+  },
+  { // G6/9
+    pad: [98.00, 146.83, 196.00, 246.94],
+    arp: [392.00, 587.33, 659.25, 783.99]
+  }
+];
+const CHORD_DUR = 8;              // seconds per chord
+
+let musicStarted = false;
+let musicBus = null, musicLP = null, musicOut = null;
+let musicTimer = null, chordTime = 0, chordIdx = 0;
+let bgAudio = null;
+
+function startMusic(){
+  if (musicStarted) return;
+  musicStarted = true;
+
+  /* ---------- A: real audio file ---------- */
+  if (CONFIG.musicUrl){
+    bgAudio = new Audio(CONFIG.musicUrl);
+    bgAudio.loop = true;
+    bgAudio.preload = 'auto';
+    bgAudio.volume = muted ? 0 : (CONFIG.musicVolume ?? .35);
+    const p = bgAudio.play();
+    if (p && p.catch) p.catch(() => {});
+    return;
+  }
+
+  /* ---------- B: built-in ambient loop ---------- */
+  const a = ac(); if (!a){ musicStarted = false; return; }
+
+  musicBus = a.createGain();
+  musicBus.gain.value = 0.9;
+
+  musicLP = a.createBiquadFilter();
+  musicLP.type = 'lowpass';
+  musicLP.frequency.value = 1700;
+  musicLP.Q.value = 0.3;
+
+  musicOut = a.createGain();
+  musicOut.gain.value = 0.0001;
+
+  musicBus.connect(musicLP);
+  musicLP.connect(musicOut);
+  musicOut.connect(a.destination);
+
+  /* slow fade-in */
+  musicOut.gain.exponentialRampToValueAtTime(
+    muted ? 0.0001 : 1, a.currentTime + 3.5
+  );
+
+  chordTime = a.currentTime + 0.4;
+  chordIdx = 0;
+  scheduleMusic();
+  musicTimer = setInterval(scheduleMusic, 500);
+}
+
+function scheduleMusic(){
+  const a = AC; if (!a || !musicBus) return;
+  const now = a.currentTime;
+  if (chordTime < now + 0.1) chordTime = now + 0.1;   // catch up after tab sleeps
+  while (chordTime < now + 2){
+    playChord(PROG[chordIdx % PROG.length], chordTime);
+    chordTime += CHORD_DUR;
+    chordIdx++;
+  }
+}
+
+function playChord(chord, t){
+  const a = AC; if (!a || !musicBus) return;
+  const dur = CHORD_DUR + 3.5;
+
+  /* warm pad */
+  chord.pad.forEach((f, i) => {
+    const o = a.createOscillator();
+    const g = a.createGain();
+    o.type = i === 0 ? 'sine' : 'triangle';
+    o.frequency.value = f;
+    o.detune.value = (Math.random() - .5) * 7;      // gentle chorus
+    const peak = 0.05 / Math.sqrt(chord.pad.length);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + 2.6);
+    g.gain.setValueAtTime(peak, t + dur - 2.5);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(musicBus);
+    o.start(t); o.stop(t + dur + .2);
+  });
+
+  /* sparse bell arpeggio */
+  const steps = 8;
+  for (let s = 0; s < steps; s++){
+    if (Math.random() < .42) continue;
+    const f = chord.arp[(Math.random() * chord.arp.length) | 0];
+    bell(f, t + s * (CHORD_DUR / steps) + (Math.random() - .5) * .08, 0.03, 3.2);
+  }
+}
+
+function bell(freq, t, vol, dur){
+  const a = AC; if (!a || !musicBus) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = 'sine';
+  o.frequency.value = freq;
+  o.detune.value = (Math.random() - .5) * 6;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + .04);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(musicBus);
+  o.start(t); o.stop(t + dur + .1);
+}
+
+/* mute / unmute the music without stopping the schedule */
+function applyMusicVolume(){
+  if (bgAudio){
+    bgAudio.volume = muted ? 0 : (CONFIG.musicVolume ?? .35);
+    if (!muted && bgAudio.paused){
+      const p = bgAudio.play(); if (p && p.catch) p.catch(() => {});
+    }
+    return;
+  }
+  if (!musicOut || !AC) return;
+  const t = AC.currentTime;
+  musicOut.gain.cancelScheduledValues(t);
+  musicOut.gain.setValueAtTime(Math.max(musicOut.gain.value, 0.0001), t);
+  musicOut.gain.exponentialRampToValueAtTime(muted ? 0.0001 : 1, t + 1.2);
+}
+
+/* first gesture unlocks audio (browser autoplay policy) */
+function unlockAudio(){
+  ac();
+  startMusic();
+  window.removeEventListener('pointerdown', unlockAudio);
+  window.removeEventListener('touchstart', unlockAudio);
+  window.removeEventListener('keydown', unlockAudio);
+}
+window.addEventListener('pointerdown', unlockAudio, { passive: true });
+window.addEventListener('touchstart', unlockAudio, { passive: true });
+window.addEventListener('keydown', unlockAudio);
+
+
+/* ============================================================
+   9. HUD · NAVIGATION · TRAIL · GREETING
+   ============================================================ */
+const dotsEl = $('dots'), backBtn = $('backBtn'), muteBtn = $('muteBtn');
+scenes.forEach(() => { const d = document.createElement('i'); d.className = 'dot'; dotsEl.append(d); });
+
+function updateHud(){
+  [...dotsEl.children].forEach((d, i) => d.classList.toggle('on', i === current));
+  backBtn.classList.toggle('hide', current === 0);
+}
+updateHud();
+
+backBtn.addEventListener('click', () => { buzz(12); goTo(current - 1); });
+
+muteBtn.textContent = muted ? '🔇' : '🔊';
+muteBtn.addEventListener('click', () => {
+  muted = !muted;
+  try { localStorage.setItem('nf-muted', muted ? '1' : '0'); } catch (e) {}
+  muteBtn.textContent = muted ? '🔇' : '🔊';
+  applyMusicVolume();
+  if (!muted){ startMusic(); sfx.pop(); }
+});
+
+function canAdvance(){
+  const n = names[current];
+  if (n === 'vitals')  return V.done;
+  if (n === 'counter') return missCount >= 3;
+  if (n === 'capsule') return pillTaken;
+  return n !== 'finale';
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' && canAdvance()) goTo(current + 1);
+  else if (e.key === 'ArrowLeft') goTo(current - 1);
+});
+
+let tx = 0, ty = 0;
+document.addEventListener('touchstart', e => {
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  if (e.target.closest && e.target.closest('#holdBtn, #capsule')) return;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - tx, dy = t.clientY - ty;
+  if (Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
+  if (dx < 0 && canAdvance()) goTo(current + 1);
+  else if (dx > 0) goTo(current - 1);
+}, { passive: true });
+
+let lastTrail = 0;
+window.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || reduceMotion) return;
+  const n = performance.now();
+  if (n - lastTrail < 110) return;
+  lastTrail = n;
+  spawnHeart(e.clientX, e.clientY, rand(10, 18));
+});
+
+(function greet(){
+  const h = new Date().getHours();
+  $('greet').textContent = (h < 12 ? 'እንደምን አደርሽ' : h < 18 ? 'እንደምን ዋልሽ' : 'እንደምን አመሸሽ') + ' 💛';
+})();
+
+
+/* ============================================================
+   10. VITALS — hold to raise the heart rate
+   ============================================================ */
+const V = { bpm: 72, hold: false, phase: 0, beat: 0, run: false, last: 0, done: false };
+const vheart = $('vheart'), bpmNum = $('bpmNum'), gauge = $('gauge');
+const vmsg = $('vmsg'), vitalsBtn = $('vitalsBtn'), holdBtn = $('holdBtn');
+const VMSG = [
+  [90,  'Hold the button and think of her…'],
+  [120, 'Hmm. Something is happening in there.'],
+  [150, 'Doctor, it is getting worse.'],
+  [999, 'Critical. Only she can treat this.']
+];
+
+function startVitals(){
+  V.bpm = 72; V.phase = 0; V.beat = 0; V.done = false; V.hold = false;
+  V.run = true; V.last = performance.now();
+  vitalsBtn.classList.remove('show');
+  requestAnimationFrame(vitalsLoop);
+}
+function stopVitals(){ V.run = false; V.hold = false; holdBtn.classList.remove('on'); }
+
+function vitalsLoop(now){
+  if (!V.run) return;
+  const dt = Math.min((now - V.last) / 1000, .1);
+  V.last = now;
+
+  const target = V.hold ? 190 : 72;
+  V.bpm += (target - V.bpm) * (1 - Math.exp(-dt * (V.hold ? .45 : .6)));
+
+  V.phase += dt * V.bpm / 60;
+  const b = Math.floor(V.phase);
+  if (b > V.beat){ V.beat = b; sfx.thump(); if (V.hold) buzz(12); }
+
+  const p = V.phase % 1;
+  const pulse = p < .14 ? Math.sin(p / .14 * Math.PI)
+              : (p > .24 && p < .4 ? .6 * Math.sin((p - .24) / .16 * Math.PI) : 0);
+  vheart.style.transform = 'scale(' + (1 + .22 * pulse + (V.bpm - 72) / 900) + ')';
+
+  bpmNum.textContent = Math.round(V.bpm);
+  gauge.style.width = Math.min(100, (V.bpm - 72) / (150 - 72) * 100) + '%';
+  vmsg.textContent = VMSG.find(m => V.bpm < m[0])[1];
+
+  if (!V.done && V.bpm >= 150){
+    V.done = true;
+    vitalsBtn.classList.add('show');
+    buzz([30, 40, 30]);
+  }
+  requestAnimationFrame(vitalsLoop);
+}
+
+holdBtn.addEventListener('pointerdown', e => {
+  e.preventDefault(); e.stopPropagation();
+  V.hold = true; holdBtn.classList.add('on'); ac();
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev =>
+  holdBtn.addEventListener(ev, () => { V.hold = false; holdBtn.classList.remove('on'); })
+);
+holdBtn.addEventListener('contextmenu', e => e.preventDefault());
+holdBtn.addEventListener('keydown', e => {
+  if ((e.key === ' ' || e.key === 'Enter') && !e.repeat){
+    e.preventDefault(); V.hold = true; holdBtn.classList.add('on'); ac();
+  }
+});
+holdBtn.addEventListener('keyup', e => {
+  if (e.key === ' ' || e.key === 'Enter'){ V.hold = false; holdBtn.classList.remove('on'); }
+});
+
+
+/* ============================================================
+   11. CONFETTI
+   ============================================================ */
+const CONFETTI = ['💖','💕','✨','🎉','💗','💞','🩷','💘','🌟','⭐','👑','🤍'];
+function confettiBurst(n = 40){
+  if (reduceMotion) return;
+  for (let i = 0; i < n; i++){
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.textContent = pick(CONFETTI);
+    el.style.left = rand(0, 100) + 'vw';
+    el.style.fontSize = rand(14, 34) + 'px';
+    el.style.animationDuration = rand(2.2, 4.4) + 's';
+    el.style.animationDelay = rand(0, .8) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 6400);
+  }
+}
+</script>
+</body>
+  </html>
